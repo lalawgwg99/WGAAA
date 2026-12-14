@@ -1,0 +1,10 @@
+{
+  "name": "外送排表-列印預覽",
+  "short_name": "外送排表",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#111111",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
