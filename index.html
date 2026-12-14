@@ -155,6 +155,13 @@
         font-variant-numeric:tabular-nums;
       }
       .month-fields{ display:flex; gap:10px; }
+      .quick-month{ display:flex; gap:10px; margin-top:10px; }
+      .quick-month button{
+        flex:1; min-height:2.75rem; padding:8px 4px; cursor:pointer;
+        border:1px solid var(--line); border-radius:10px;
+        background:var(--field); color:var(--ink); font-weight:700;
+      }
+      .quick-month button:hover{ border-color:var(--ink); }
       .month-fields .sub{ flex:1; min-width:0; }
       .slider-row{ display:flex; align-items:center; gap:12px; }
       .slider-row input[type="range"]{ flex:1; min-width:0; accent-color:var(--accent); }
@@ -290,6 +297,8 @@
         display:flex;
         flex-direction:column;
         container-type:inline-size;
+        content-visibility:auto;
+        contain-intrinsic-block-size:auto min(297mm,141.428cqw);
       }
       .sheet *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
       /* 抬頭三欄 grid：左右等寬，標題真置中、不被右邊日期擠偏，日期靠右 */
@@ -574,6 +583,7 @@
         .app{ display:block; min-height:0; }
         .stage{ padding:0; background:none; }
         .sheet{
+          content-visibility:visible;
           width:210mm;
           height:297mm;
           aspect-ratio:auto;
@@ -635,6 +645,10 @@
                   <option value="11">11 月</option><option value="12">12 月</option>
                 </select>
               </div>
+            </div>
+            <div class="quick-month">
+              <button type="button" id="btnThisMonth">本月</button>
+              <button type="button" id="btnNextMonth">下個月</button>
             </div>
           </div>
         </section>
@@ -1191,6 +1205,15 @@
         $("inpDate").addEventListener("change", render);
         $("inpYear").addEventListener("change", render);
         $("inpMonth").addEventListener("change", render);
+        function setMonthOffset(off){
+          var n = new Date();
+          var t = new Date(n.getFullYear(), n.getMonth() + off, 1);
+          $("inpYear").value = t.getFullYear();
+          $("inpMonth").value = String(t.getMonth() + 1);
+          render();
+        }
+        $("btnThisMonth").addEventListener("click", function(){ setMonthOffset(0); });
+        $("btnNextMonth").addEventListener("click", function(){ setMonthOffset(1); });
         function applyDateFs(pt){
           // 支援容器單位時換算成 cqw，讓日期跟著紙面一起縮放；不支援就用 pt
           if (window.CSS && CSS.supports && CSS.supports("font-size: 1cqw")){
