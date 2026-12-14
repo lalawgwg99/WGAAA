@@ -254,6 +254,7 @@
 
       /* ---------- 右側預覽台 ---------- */
       .stage{
+        container-type:inline-size;
         min-width:0;
         padding:22px clamp(10px,3vw,40px) 44px;
         background-image:radial-gradient(var(--dot) 1px, transparent 1px);
@@ -279,6 +280,9 @@
         color:#111;
         width:min(210mm,100%);
         aspect-ratio:210/297;
+        /* Firefox: container-type + aspect-ratio 會讓高度塌掉，給明確高度 */
+        height:min(297mm,141.428vw);
+        height:min(297mm,141.428cqw);
         margin:0 auto 30px;
         /* 左邊多留 1mm：大圓點半顆凸出邊框外，離紙邊太近會被印表機吃掉 */
         padding:1.35% 1.43% 1.43% 1.9%;
