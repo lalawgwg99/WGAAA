@@ -78,7 +78,6 @@
         margin:0;
       }
       .rail-head h1 span{ color:var(--accent); }
-      .rail-head p{ margin:8px 0 0; font-size:.92rem; line-height:1.6; color:var(--muted); }
       .step{ margin-bottom:22px; }
       .step > h2{
         font-size:.95rem;
@@ -588,13 +587,12 @@
       <aside class="rail">
         <header class="rail-head">
           <h1>外送排表 <span>列印台</span></h1>
-          <p>印出來手寫用的排表，撐滿整張 A4，空白全留給手寫。</p>
         </header>
 
         <section class="step">
           <h2><span class="no">1</span>選表單</h2>
           <div class="type-grid" role="group" aria-label="表單種類">
-            <button type="button" class="type-btn" data-type="big" aria-pressed="true">
+            <button type="button" class="type-btn" data-type="big" aria-pressed="false">
               <strong>大家電</strong><small>非冷氣 · 12 列</small>
             </button>
             <button type="button" class="type-btn" data-type="ac" aria-pressed="false">
@@ -603,7 +601,7 @@
             <button type="button" class="type-btn" data-type="jz" aria-pressed="false">
               <strong>季澤冷氣</strong><small>10:00 起 · 5 台</small>
             </button>
-            <button type="button" class="type-btn" data-type="all" aria-pressed="false">
+            <button type="button" class="type-btn" data-type="all" aria-pressed="true">
               <strong>三種各一份</strong><small>一次印齊 3 張</small>
             </button>
           </div>
@@ -612,14 +610,14 @@
         <section class="step">
           <h2><span class="no">2</span>選日期</h2>
           <div class="seg" role="group" aria-label="模式">
-            <button type="button" id="modeDay" aria-pressed="true">單日</button>
-            <button type="button" id="modeMonth" aria-pressed="false">整月</button>
+            <button type="button" id="modeDay" aria-pressed="false">單日</button>
+            <button type="button" id="modeMonth" aria-pressed="true">整月</button>
           </div>
-          <div class="field" id="dayField">
+          <div class="field" id="dayField" style="display:none">
             <label for="inpDate">日期</label>
             <input type="date" id="inpDate" />
           </div>
-          <div class="field" id="monthField" style="display:none">
+          <div class="field" id="monthField">
             <label>年月</label>
             <div class="month-fields">
               <div class="sub"><input type="number" id="inpYear" min="1900" max="2100" aria-label="年份" /></div>
@@ -646,7 +644,7 @@
         </section>
 
         <div class="summary" aria-live="polite">
-          <div class="row"><span class="k">目前預覽</span><span class="v" id="sumType">大家電</span></div>
+          <div class="row"><span class="k">目前預覽</span><span class="v" id="sumType">三種各一份</span></div>
           <div class="row"><span class="k">日期</span><span class="v" id="sumDate">—</span></div>
           <div class="row"><span class="k">張數</span><span class="v" id="sumCount">—</span></div>
           <div class="row"><span class="k">紙張</span><span class="v">A4 直式 · 邊界約 3mm</span></div>
@@ -693,7 +691,7 @@
         var JCOLS = [30, 12, 17, 12, 11, 18];
         // 圓點直接坐左邊框、不佔欄寬，商品欄拿回完整寬度
 
-        var state = { mode: "day", type: "big" };
+        var state = { mode: "month", type: "all" };
         var $ = function(id){ return document.getElementById(id); };
         var pagesEl = $("pages");
 
